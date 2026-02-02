@@ -21,10 +21,10 @@ export default function App() {
       utterance.rate = 0.7; // Slower for more natural sound
       utterance.pitch = 0.9; // Slightly lower pitch
       utterance.volume = 0.9;
-      
+
       // Enhanced voice selection for more natural sound
       const voices = speechSynthesis.getVoices();
-      const preferredVoice = voices.find(voice => 
+      const preferredVoice = voices.find(voice =>
         voice.name.includes('Google') && voice.name.includes('English') ||
         voice.name.includes('Microsoft') && voice.name.includes('English') ||
         voice.name.includes('Samantha') || // macOS natural voice
@@ -32,11 +32,11 @@ export default function App() {
         voice.name.includes('Karen') || // Windows natural voice
         voice.name.includes('Hazel') // Windows natural voice
       ) || voices.find(voice => voice.lang.startsWith('en-US')) || voices[0];
-      
+
       if (preferredVoice) {
         utterance.voice = preferredVoice;
       }
-      
+
       speechSynthesis.speak(utterance);
     }
   };
@@ -45,11 +45,11 @@ export default function App() {
   const remainingNumbers = allNumbers.filter(n => !calledNumbers.includes(n));
 
   const getLetter = (num: number) => {
-    if (num <= 15) return 'N';
-    if (num <= 30) return 'E';
-    if (num <= 45) return 'P';
-    if (num <= 60) return 'H';
-    return 'Y';
+    if (num <= 15) return 'S';
+    if (num <= 30) return 'H';
+    if (num <= 45) return 'E';
+    if (num <= 60) return 'A';
+    return 'V';
   };
 
   const getBallColor = (num: number) => {
@@ -68,7 +68,7 @@ export default function App() {
 
     // Play sound effect when ball rolls
     playSound();
-    
+
     // Announce the number
     announceNumber(newNumber);
 
@@ -86,11 +86,11 @@ export default function App() {
 
   const renderNumberGrid = () => {
     const rows = [
-      { letter: 'N', numbers: Array.from({ length: 15 }, (_, i) => i + 1) },
-      { letter: 'E', numbers: Array.from({ length: 15 }, (_, i) => i + 16) },
-      { letter: 'P', numbers: Array.from({ length: 15 }, (_, i) => i + 31) },
-      { letter: 'H', numbers: Array.from({ length: 15 }, (_, i) => i + 46) },
-      { letter: 'Y', numbers: Array.from({ length: 15 }, (_, i) => i + 61) },
+      { letter: 'S', numbers: Array.from({ length: 15 }, (_, i) => i + 1) },
+      { letter: 'H', numbers: Array.from({ length: 15 }, (_, i) => i + 16) },
+      { letter: 'E', numbers: Array.from({ length: 15 }, (_, i) => i + 31) },
+      { letter: 'A', numbers: Array.from({ length: 15 }, (_, i) => i + 46) },
+      { letter: 'V', numbers: Array.from({ length: 15 }, (_, i) => i + 61) },
     ];
 
     return (
@@ -106,13 +106,12 @@ export default function App() {
               {row.numbers.map(num => (
                 <div
                   key={num}
-                  className={`flex-1 h-20 flex items-center justify-center text-3xl font-bold rounded-lg transition-all duration-300 shadow-md ${
-                    num === currentNumber
-                      ? 'bg-gradient-to-br from-cyan-400 to-cyan-600 text-white scale-105 shadow-xl animate-pulse'
-                      : calledNumbers.includes(num)
+                  className={`flex-1 h-20 flex items-center justify-center text-3xl font-bold rounded-lg transition-all duration-300 shadow-md ${num === currentNumber
+                    ? 'bg-gradient-to-br from-cyan-400 to-cyan-600 text-white scale-105 shadow-xl animate-pulse'
+                    : calledNumbers.includes(num)
                       ? 'bg-gradient-to-br from-cyan-400 to-cyan-600 text-white scale-105 shadow-xl'
                       : 'bg-gray-800 text-gray-500 hover:bg-gray-750'
-                  }`}
+                    }`}
                 >
                   {num}
                 </div>
@@ -149,7 +148,7 @@ export default function App() {
           <div className="w-full">
             <div className="bg-white rounded-xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform">
               <div className="bg-gradient-to-r from-cyan-500 to-blue-600 flex">
-                {['N', 'E', 'P', 'H', 'Y'].map(letter => (
+                {['S', 'H', 'E', 'A', 'V'].map(letter => (
                   <div key={letter} className="flex-1 text-center py-3 text-white font-bold text-xl">
                     {letter}
                   </div>
@@ -162,7 +161,7 @@ export default function App() {
                     className="bg-white aspect-square flex items-center justify-center text-black text-sm font-bold rounded shadow"
                   >
                     {i === 12 ? (
-                      <div className="text-center text-[9px] leading-tight font-bold text-cyan-600">FREE<br/>SPACE</div>
+                      <div className="text-center text-[9px] leading-tight font-bold text-cyan-600">FREE<br />SPACE</div>
                     ) : ''}
                   </div>
                 ))}
@@ -332,6 +331,6 @@ export default function App() {
         </div>
       )}
     </div>
-    
+
   );
 }
